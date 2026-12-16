@@ -78,8 +78,7 @@ export function Editor() {
   const updateCurrentNoteDraft = useAppStore(s => s.updateCurrentNoteDraft)
   const settings = useAppStore(s => s.settings)
   const updateSettings = useAppStore(s => s.updateSettings)
-  const isClassicDark = settings?.theme === 'classic-dark'
-  const chromeDark = settings?.editorDark === true && !isClassicDark
+  const chromeDark = settings?.editorDark === true || settings?.theme === 'classic-dark'
   const shadowDark = chromeDark ||
     (settings?.theme != null && appThemes[settings.theme as keyof typeof appThemes]?.colorScheme === 'dark')
   // 应用主题是否为暗色（auto 视为跟随系统，不按暗色处理）
@@ -807,7 +806,7 @@ export function Editor() {
                   onClick={() => updateSettings({ wordWrap: !(settings?.wordWrap === true) })}
                 />
               )}
-              {!appIsDark && (
+              {!appIsDark && settings?.theme !== 'classic-dark' && (
                 <MenuButton
                   dark={chromeDark}
                   active={chromeDark}
