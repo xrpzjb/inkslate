@@ -78,7 +78,9 @@ export function Editor() {
   const updateCurrentNoteDraft = useAppStore(s => s.updateCurrentNoteDraft)
   const settings = useAppStore(s => s.settings)
   const updateSettings = useAppStore(s => s.updateSettings)
-  const shadowDark = settings?.editorDark === true ||
+  const isClassicDark = settings?.theme === 'classic-dark'
+  const chromeDark = settings?.editorDark === true && !isClassicDark
+  const shadowDark = chromeDark ||
     (settings?.theme != null && appThemes[settings.theme as keyof typeof appThemes]?.colorScheme === 'dark')
   // 应用主题是否为暗色（auto 视为跟随系统，不按暗色处理）
   const appIsDark = settings?.theme != null && appThemes[settings.theme as keyof typeof appThemes]?.colorScheme === 'dark'
@@ -660,7 +662,7 @@ export function Editor() {
   }
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, position: 'relative' }} data-editor-dark={settings?.editorDark === true ? 'true' : undefined}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, position: 'relative' }} data-editor-dark={chromeDark ? 'true' : undefined}>
       {needsUnlock && (
         // zIndex 必须高于下面的编辑器工具条（同为绝对定位），否则锁定状态下标题栏还会露在上面
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 32, background: 'var(--bg-primary)', zIndex: 20 }}>
@@ -715,7 +717,7 @@ export function Editor() {
         height: 'var(--header-height)',
         minHeight: 'var(--header-height)',
         padding: '0 16px',
-        backgroundColor: settings?.editorDark ? '#1e1e1e' : 'var(--bg-primary)',
+        backgroundColor: chromeDark ? '#1e1e1e' : 'var(--bg-primary)',
         flexShrink: 0,
         boxSizing: 'border-box',
         marginLeft: -1,
@@ -738,7 +740,7 @@ export function Editor() {
             fontSize: 16,
             fontWeight: 600,
             padding: 0,
-            color: settings?.editorDark ? '#e8e8e8' : 'var(--text-primary)',
+            color: chromeDark ? '#e8e8e8' : 'var(--text-primary)',
             outline: 'none'
           }}
         />
@@ -789,8 +791,8 @@ export function Editor() {
                 minWidth: 180,
                 padding: 4,
                 borderRadius: 8,
-                background: settings?.editorDark ? '#252526' : 'var(--bg-primary)',
-                color: settings?.editorDark ? '#e8e8e8' : 'var(--text-primary)',
+                background: chromeDark ? '#252526' : 'var(--bg-primary)',
+                color: chromeDark ? '#e8e8e8' : 'var(--text-primary)',
                 border: '1px solid var(--border-color)',
                 boxShadow: '0 6px 20px rgba(0,0,0,0.15)',
                 zIndex: 1000,
@@ -798,7 +800,7 @@ export function Editor() {
             >
               {currentNote?.format !== 'spreadsheet' && (
                 <MenuButton
-                  dark={settings?.editorDark === true}
+                  dark={chromeDark}
                   active={settings?.wordWrap === true}
                   label="自动换行"
                   icon={<WrapText size={14} style={{ flexShrink: 0 }} />}
@@ -807,10 +809,10 @@ export function Editor() {
               )}
               {!appIsDark && (
                 <MenuButton
-                  dark={settings?.editorDark === true}
-                  active={settings?.editorDark === true}
-                  label={settings?.editorDark === true ? '默认编辑器' : '暗黑编辑器'}
-                  icon={settings?.editorDark === true
+                  dark={chromeDark}
+                  active={chromeDark}
+                  label={chromeDark ? '默认编辑器' : '暗黑编辑器'}
+                  icon={chromeDark
                     ? <Sun size={14} style={{ flexShrink: 0 }} />
                     : <Moon size={14} style={{ flexShrink: 0 }} />}
                   onClick={() => updateSettings({ editorDark: !(settings?.editorDark === true) })}
@@ -821,7 +823,7 @@ export function Editor() {
                   <MenuDivider />
                   {currentNote.format === 'spreadsheet' ? (
                     <MenuButton
-                      dark={settings?.editorDark === true}
+                      dark={chromeDark}
                       label="导出为 Excel"
                       icon={<Download size={14} style={{ flexShrink: 0 }} />}
                       onClick={handleExportExcel}
@@ -829,13 +831,13 @@ export function Editor() {
                   ) : (
                     <>
                       <MenuButton
-                        dark={settings?.editorDark === true}
+                        dark={chromeDark}
                         label="Git 历史快照"
                         icon={<History size={14} style={{ flexShrink: 0 }} />}
                         onClick={() => { setMoreMenuOpen(false); window.dispatchEvent(new CustomEvent('inkslate:open-history')) }}
                       />
                       <MenuButton
-                        dark={settings?.editorDark === true}
+                        dark={chromeDark}
                         label="AI 写作"
                         icon={<Bot size={14} style={{ flexShrink: 0 }} />}
                         onClick={() => { setMoreMenuOpen(false); window.dispatchEvent(new CustomEvent('inkslate:open-ai-panel')) }}
@@ -843,7 +845,7 @@ export function Editor() {
                     </>
                   )}
                   <MenuButton
-                    dark={settings?.editorDark === true}
+                    dark={chromeDark}
                     label="保存"
                     icon={<Save size={14} style={{ flexShrink: 0 }} />}
                     onClick={() => { setMoreMenuOpen(false); handleSave() }}
@@ -860,7 +862,7 @@ export function Editor() {
           display: 'flex',
           gap: 2,
           padding: '4px 8px',
-          backgroundColor: settings?.editorDark ? '#1e1e1e' : 'var(--bg-primary)',
+          backgroundColor: chromeDark ? '#1e1e1e' : 'var(--bg-primary)',
           flexShrink: 0,
           marginLeft: -1,
           marginRight: -1,
@@ -910,7 +912,7 @@ export function Editor() {
           display: 'flex',
           gap: 2,
           padding: '4px 8px',
-          backgroundColor: settings?.editorDark ? '#1e1e1e' : 'var(--bg-primary)',
+          backgroundColor: chromeDark ? '#1e1e1e' : 'var(--bg-primary)',
           flexShrink: 0,
           marginLeft: -1,
           marginRight: -1,
@@ -1008,7 +1010,7 @@ export function Editor() {
           gap: 8,
           padding: '8px 12px',
           borderBottom: '1px solid var(--border-color)',
-          background: settings?.editorDark ? '#2a2a2b' : 'var(--bg-tertiary)',
+          background: chromeDark ? '#2a2a2b' : 'var(--bg-tertiary)',
           flexShrink: 0,
           alignItems: 'center',
           marginLeft: -1,
@@ -1039,8 +1041,9 @@ export function Editor() {
 
             {/* 锁定状态（受密码保护且未解锁）不挂载编辑器：此时 content 是密文，
                 既不该显示密文，也不该让自动保存把密文/空内容写回去 */}
-            {!needsUnlock && (currentNote.format === 'spreadsheet' ? (
-        <SpreadsheetEditor
+    {!needsUnlock && (currentNote.format === 'spreadsheet' ? (
+        <div className="editor-content" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <SpreadsheetEditor
           noteId={currentNote.id}
           value={content}
           onChange={(j) => {
@@ -1048,12 +1051,13 @@ export function Editor() {
             setContent(j)
           }}
         />
+        </div>
       ) : currentNote.format === 'richtext' ? (
         <div style={{
           flex: 1,
           display: 'flex',
           overflow: 'hidden',
-          background: settings?.editorDark ? '#1e1e1e' : 'var(--bg-primary)',
+          background: chromeDark ? '#1e1e1e' : 'var(--bg-primary)',
           minHeight: 0
         }}>
           <RichTextEditor
@@ -1066,7 +1070,7 @@ export function Editor() {
           />
         </div>
       ) : (
-        <div style={{
+        <div className="editor-content" style={{
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
@@ -1691,7 +1695,7 @@ const RichTextEditor = forwardRef<{ setHTML: (html: string) => void }, {
       <div ref={wrapperRef} style={{ position: 'relative', flex: 1, display: 'flex', minHeight: 0 }}>
         <div
           ref={editorRef}
-          className="richtext-editor"
+          className="richtext-editor editor-content"
           contentEditable
           suppressContentEditableWarning
           onInput={handleInput}

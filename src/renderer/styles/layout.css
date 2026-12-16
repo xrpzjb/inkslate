@@ -202,3 +202,13 @@
   border-left: none;
   transition: width var(--transition);
 }
+
+/* 经典暗黑：右侧内容区深色，智能表格工具栏 / 底部工作表栏保持浅色 */
+[data-theme='classic-dark'] .editor-content {
+  background-color: var(--bg-primary);
+}
+
+[data-theme='classic-dark'] .spreadsheet-view[data-xspreadsheet-dark='true'] .x-spreadsheet-toolbar .x-spreadsheet-icon-img,
+[data-theme='classic-dark'] .spreadsheet-view[data-xspreadsheet-dark='true'] .x-spreadsheet-bottombar .x-spreadsheet-icon-img {
+  filter: none;
+}

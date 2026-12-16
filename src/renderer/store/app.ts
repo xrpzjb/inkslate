@@ -5,8 +5,8 @@ import { toast } from '../components/Toast'
 
 interface AppState {
   // 涓婚
-  theme: 'light' | 'dark' | 'auto' | 'solarized' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral'
-  setTheme: (theme: 'light' | 'dark' | 'auto' | 'solarized' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral') => void
+  theme: 'light' | 'dark' | 'classic-dark' | 'auto' | 'solarized' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral'
+  setTheme: (theme: 'light' | 'dark' | 'classic-dark' | 'auto' | 'solarized' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral') => void
 
   // 璁剧疆
   settings: AppSettings | null

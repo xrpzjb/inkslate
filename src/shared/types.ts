@@ -101,7 +101,7 @@ export interface GitCommitEntry {
 }
 
 export interface AppSettings {
-  theme: 'light' | 'dark' | 'auto' | 'solarized' | 'cyberpunk' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral'
+  theme: 'light' | 'dark' | 'classic-dark' | 'auto' | 'solarized' | 'cyberpunk' | 'dracula' | 'dune' | 'monet' | 'newspaper' | 'forest' | 'sunset' | 'nordic' | 'pastoral'
   /** 编辑器独立暗色模式（仅在 light 默认主题下生效）：true 强制编辑器用 dark 配色 */
   editorDark?: boolean
   /** 编辑器自动换行（true 软换行，false 默认横向滚动） */

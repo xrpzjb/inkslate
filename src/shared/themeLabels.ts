@@ -13,6 +13,7 @@ export const THEME_LABELS: Record<string, string> = {
   nordic: '北欧',
   pastoral: '田园',
   dark: '暗黑',
+  'classic-dark': '经典暗黑',
   dune: '沙丘',
   solarized: '护眼配色',
   auto: '跟随系统'

@@ -408,6 +408,7 @@ const editorPastoralExt = makeEditorTheme({
 const editorThemes: Record<AppThemeId, () => Extension> = {
   'light': () => editorLightExt,
   'dark': () => editorDarkExt,
+  'classic-dark': () => editorDarkExt,
   'solarized': () => editorSolarizedExt,
   'dracula': () => editorDraculaExt,
   'dune': () => editorDuneExt,
@@ -422,6 +423,7 @@ const editorThemes: Record<AppThemeId, () => Extension> = {
 const selectionColors: Record<AppThemeId, string> = {
   light:     '#0d47a1',
   dark:      '#1f6feb',
+  'classic-dark': '#1f6feb',
   solarized: '#b58900',
   dracula:   '#44475a',
   dune:      '#c87533',
@@ -462,7 +464,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(function
   // 自动换行
   const wordWrap = useAppStore(s => s.settings?.wordWrap === true)
   const theme: AppThemeId = ((settingsTheme === 'auto' || !settingsTheme || !(settingsTheme in editorThemes)) ? 'light' : settingsTheme) as AppThemeId
-  const themeIsDark = selectionColors[theme] != null && ['dark', 'dracula', 'forest'].includes(theme)
+  const themeIsDark = selectionColors[theme] != null && ['dark', 'classic-dark', 'dracula', 'forest'].includes(theme)
   const effectiveTheme: AppThemeId = (editorDark && !themeIsDark) ? 'dark' : theme
 
   useImperativeHandle(ref, () => ({

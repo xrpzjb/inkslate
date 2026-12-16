@@ -71,7 +71,7 @@ const defaultLight: AppThemePalette = {
   'color-scheme': 'light',
 }
 
-const darknight: AppThemePalette = {
+export const darknight: AppThemePalette = {
   'bg-primary': '#1e1e1e',
   'bg-secondary': '#202020',
   'bg-tertiary': '#2a2a2b',
@@ -343,10 +343,15 @@ const pastoral: AppThemePalette = {
   'color-scheme': 'light',
 }
 
+const classicDark: AppThemePalette = {
+  ...defaultLight,
+}
+
 // ============ 主题注册表 ============
 export type AppThemeId =
   | 'light'        // 默认
   | 'dark'         // 暗黑
+  | 'classic-dark' // 经典暗黑（界面框架默认亮色，右侧内容暗黑）
   | 'dracula'      // 德古拉
   | 'dune'         // 沙丘
   | 'monet'        // 莫奈（待做）
@@ -360,6 +365,7 @@ export type AppThemeId =
 export const appThemes: Record<AppThemeId, AppThemePalette> = {
   'light': defaultLight,
   'dark': darknight,
+  'classic-dark': classicDark,
   'dracula': dracula,
   'dune': dune,
   'monet': monet,
@@ -404,6 +410,7 @@ export const appThemes: Record<AppThemeId, AppThemePalette> = {
 export const appThemeLabels: Record<AppThemeId, string> = {
   'light': '默认主题',
   'dark': '暗黑',
+  'classic-dark': '经典暗黑',
   'dracula': '德古拉',
   'dune': '沙丘',
   'monet': '莫奈',

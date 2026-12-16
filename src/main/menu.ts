@@ -47,6 +47,7 @@ export function buildMenuData(): MenuData[] {
     { id: 'theme-nordic', label: THEME_LABELS.nordic, type: 'radio', checked: currentThemeId === 'nordic', arg: 'nordic' },
     { id: 'theme-pastoral', label: THEME_LABELS.pastoral, type: 'radio', checked: currentThemeId === 'pastoral', arg: 'pastoral' },
     { id: 'theme-dark', label: THEME_LABELS.dark, type: 'radio', checked: currentThemeId === 'dark', arg: 'dark' },
+    { id: 'theme-classic-dark', label: THEME_LABELS['classic-dark'], type: 'radio', checked: currentThemeId === 'classic-dark', arg: 'classic-dark' },
     { id: 'theme-dune', label: THEME_LABELS.dune, type: 'radio', checked: currentThemeId === 'dune', arg: 'dune' },
     { type: 'separator' },
     { id: 'theme-solarized', label: THEME_LABELS.solarized, type: 'radio', checked: currentThemeId === 'solarized', arg: 'solarized' },
@@ -222,6 +223,7 @@ export async function handleMenuClick(id: string, arg: any) {
     case 'theme-nordic': pickTheme('nordic'); return
     case 'theme-pastoral': pickTheme('pastoral'); return
     case 'theme-dark': pickTheme('dark'); return
+    case 'theme-classic-dark': pickTheme('classic-dark'); return
     case 'theme-dune': pickTheme('dune'); return
     case 'theme-solarized': pickTheme('solarized'); return
     case 'theme-auto': pickTheme('auto'); return

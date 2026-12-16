@@ -152,7 +152,7 @@ export function SpreadsheetEditor({
   }, [])
   // 有效明暗：暗黑编辑器 / 显式暗色主题 + auto 跟随系统
   const isDark =
-    editorDark || theme === 'dark' || theme === 'dracula' || theme === 'forest' || (theme === 'auto' && systemDark)
+    editorDark || theme === 'dark' || theme === 'classic-dark' || theme === 'dracula' || theme === 'forest' || (theme === 'auto' && systemDark)
   // 读取当前主题的 CSS 变量（各主题都会注入 --bg-primary / --text-primary 等）。
   // 必须读"表格所在容器"而不是 <html>：暗黑编辑器模式是在编辑区容器上覆盖变量实现的，
   // 读 <html> 会拿到亮色主题的值，画布就会是浅色而外围是深色。

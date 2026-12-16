@@ -19,7 +19,7 @@ import '../styles/preview.css'
 
 // mermaid 初始化（主题跟随全局主题，按需重新初始化以切换主题）
 function ensureMermaidTheme(theme: string) {
-  const mermaidTheme = (theme === 'dark' || theme === 'dracula' || theme === 'forest') ? 'dark' : 'default'
+  const mermaidTheme = (theme === 'dark' || theme === 'classic-dark' || theme === 'dracula' || theme === 'forest') ? 'dark' : 'default'
   try {
     mermaid.initialize({
       startOnLoad: false,
@@ -198,7 +198,7 @@ export function Preview() {
   // highlight.js 主题跟随应用主题切换
   useEffect(() => {
     const theme = settings?.theme ?? 'light'
-    const isDark = theme === 'dark' || theme === 'dracula' || theme === 'forest'
+    const isDark = theme === 'dark' || theme === 'classic-dark' || theme === 'dracula' || theme === 'forest'
     const css = isDark ? hljsDarkCss : hljsLightCss
     const styleId = 'hljs-theme'
     let styleEl = document.getElementById(styleId) as HTMLStyleElement | null
@@ -390,8 +390,8 @@ export function Preview() {
   // HTML 用 iframe 单独渲染
   if (currentNote.format === 'html') {
     const theme = settings?.theme ?? 'light'
-    const bgColor = theme === 'dark' ? '#1e1e1e' : '#ffffff'
-    const textColor = theme === 'dark' ? '#e8e8e8' : '#1a1a1a'
+    const bgColor = (theme === 'dark' || theme === 'classic-dark') ? '#1e1e1e' : '#ffffff'
+    const textColor = (theme === 'dark' || theme === 'classic-dark') ? '#e8e8e8' : '#1a1a1a'
     const htmlDoc = `<!DOCTYPE html>
 <html>
 <head>

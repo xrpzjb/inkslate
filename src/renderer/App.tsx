@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppStore, isNotebookLocked } from './store/app'
-import { appThemes } from './themes'
+import { appThemes, darknight } from './themes'
 import { Layout } from './components/Layout'
 import { TitleBar } from './components/TitleBar'
 import { StatusBar } from './components/StatusBar'
@@ -137,10 +137,17 @@ export default function App() {
       styleEl.id = styleId
       document.head.appendChild(styleEl)
     }
-    const lines = Object.entries(palette)
+    const formatVars = (p: Record<string, string>) => Object.entries(p)
       .map(([k, v]) => `  --${k}: ${v};`)
       .join('\n')
-    styleEl.textContent = `:root, [data-theme='${theme}'] {\n${lines}\n}`
+    let css = `:root, [data-theme='${theme}'] {\n${formatVars(palette as unknown as Record<string, string>)}\n}`
+    if (theme === 'classic-dark') {
+      const lightVars = appThemes.light as unknown as Record<string, string>
+      const darkVars = darknight as unknown as Record<string, string>
+      css += `\n[data-theme='classic-dark'] .editor-content,\n[data-theme='classic-dark'] .layout-preview {\n${formatVars(darkVars)}\n  color-scheme: dark;\n}`
+      css += `\n[data-theme='classic-dark'] .editor-content .x-spreadsheet-toolbar,\n[data-theme='classic-dark'] .editor-content .x-spreadsheet-bottombar {\n${formatVars(lightVars)}\n  color-scheme: light;\n}`
+    }
+    styleEl.textContent = css
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
